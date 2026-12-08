@@ -940,7 +940,23 @@ window.TZ_EN={
 "La plaza de tu equipo está confirmada.": "Your team's place is confirmed.",
 "El organizador revisará la inscripción de tu equipo y os confirmará.": "The organizer will review your team's sign-up and confirm.",
 "Formar los equipos al azar": "Form teams at random",
-"Equipos inscritos: cada # nombres seguidos de la lista forman un equipo y el sorteo solo los reparte en grupos.": "Signed-up teams: every # consecutive names on the list form a team and the draw only spreads them into groups."
+"Equipos inscritos: cada # nombres seguidos de la lista forman un equipo y el sorteo solo los reparte en grupos.": "Signed-up teams: every # consecutive names on the list form a team and the draw only spreads them into groups.",
+"Botón «Publicar» arriba en todas las pestañas: publica tu torneo y comparte el enlace, el QR o WhatsApp en un toque.": "«Publish» button at the top of every tab: publish your tournament and share the link, QR or WhatsApp in one tap.",
+"Publicar": "Publish",
+"Compartir": "Share",
+"Publicar el torneo con un enlace": "Publish the tournament with a link",
+"Compartir el torneo": "Share the tournament",
+"Tu torneo está publicado": "Your tournament is published",
+"Cualquiera con este enlace ve la clasificación, los partidos y los resultados en directo, sin crear cuenta.": "Anyone with this link sees the standings, matches and results live, without an account.",
+"Ver la página": "View the page",
+"Más opciones": "More options",
+"Publicando…": "Publishing…",
+"Creando el enlace de tu torneo.": "Creating your tournament's link.",
+"Enlace del torneo (copiar, QR, WhatsApp)": "Tournament link (copy, QR, WhatsApp)",
+"Publicar el torneo": "Publish the tournament",
+"Entrar para publicar": "Log in to publish",
+"El enlace público lo crea quien organizó el torneo.": "The public link is created by whoever organized the tournament.",
+"Para publicar el torneo hace falta la versión con servidor.": "Publishing the tournament needs the server version."
 };
 window.TZ_ENRX=[
  [/^Grupo de (.+)$/,'Team $1'],

@@ -1,7 +1,7 @@
 /* TORNEAZO · lógica de la app.
    Los eventos se atienden aquí (data-click, data-change, data-input, data-focus) y no con código
    dentro del HTML, así la política de seguridad puede prohibir los scripts en línea. */
-const OK_FN=new Set(["accountHome", "setPorra", "porraName", "porraVote", "setTeamReg", "regTeamSubmit", "setLang", "pubPlayer", "pubPlayerShare", "arbOn", "arbOff", "arbCopy", "arbQR", "setArbCourt", "arbName", "arbSend", "setSeason", "seasonOpen", "oavOn", "oavOff", "dcSave", "dcOff", "dcTest", "drawGo", "dfxEnd", "strAdd", "strDel", "askAccount", "askGo", "guestLater", "guestKeep", "guestDrop", "goBack", "modalX", "adminOpen", "setPlySort", "setBrandC", "brandClear", "brandLogo", "setMe", "waOpen", "waSend", "setSelfCk", "ckApply", "ckReset", "ckSend", "ckOther", "tvOpen", "tvClose", "tvFull", "tvNext", "dupT", "dupOk", "exportPdf", "openCode", "avisosOn", "avisosOff", "orgInvite", "orgUnlink", "orgRemove", "orgLeave", "orgCopy", "tLeave", "setLvl", "refreshLvq", "setCal", "setCalDay", "qrOpen", "qrDownload", "playersOpen", "playerShow", "playersFilter", "playersRender", "setFmt", "planSet", "planAdd", "planDel", "nextPhase", "phaseShow", "goHome", "homeStart", "homeStartOk", "homeResume", "homeSet", "homeFilter", "listaForm", "listaTog", "listaAll", "setDE", "setThird", "setK3", "copyEmbed", "setSelfRep", "resOk", "resNo", "resSend", "spLogo", "shareImg", "myTorneos", "tOpen", "tNew", "tDel", "tDelOk", "newsAdd", "newsDel", "spAdd", "spDel", "applyUpdate", "askDelete", "authSwitch", "autoForm", "autoRun", "autoSet", "buyPremium", "clearPreset", "clickEl", "closeModal", "closeNews", "copyLink", "delAccount", "delPrize", "dirMore", "dirSet", "doAuth", "draw", "exportData", "exportIcs", "genNext", "genRound", "ligaToKO", "loadRegs", "logout", "lvAll", "lvlForm", "mailForm", "modForm", "modSet", "moveTeam", "openAuth", "openPortal", "openPub", "pTpl", "paywall", "pfAdd", "pfSet", "pfTitle", "pickAv", "pickLogo", "pickMode", "pickModeVal", "profForm", "publishLink", "pwForm", "regDel", "regImport", "regSet", "regSubmit", "reportOpen", "reportSend", "reset", "resetPw", "rmAv", "runAsk", "saveDemoName", "saveLvl", "saveMail", "saveProf", "savePw", "saveTeam", "selectEl", "set", "setCalF", "setDrawMode", "setGame", "setInfo", "setKO", "setLiga", "setListed", "setName", "setNext", "setPremium", "setPrize", "setPv", "setReg", "setRule", "setScore", "setText", "share", "showNews", "swissToKO", "teamForm", "tfColor", "tfLogoClear", "tfPrev", "tutoOpen", "unpublishLink", "whenClear", "whenForm", "whenSave", "welcomeGo"]);
+const OK_FN=new Set(["accountHome", "pubOpen", "pubWhats", "pubMore", "setPorra", "porraName", "porraVote", "setTeamReg", "regTeamSubmit", "setLang", "pubPlayer", "pubPlayerShare", "arbOn", "arbOff", "arbCopy", "arbQR", "setArbCourt", "arbName", "arbSend", "setSeason", "seasonOpen", "oavOn", "oavOff", "dcSave", "dcOff", "dcTest", "drawGo", "dfxEnd", "strAdd", "strDel", "askAccount", "askGo", "guestLater", "guestKeep", "guestDrop", "goBack", "modalX", "adminOpen", "setPlySort", "setBrandC", "brandClear", "brandLogo", "setMe", "waOpen", "waSend", "setSelfCk", "ckApply", "ckReset", "ckSend", "ckOther", "tvOpen", "tvClose", "tvFull", "tvNext", "dupT", "dupOk", "exportPdf", "openCode", "avisosOn", "avisosOff", "orgInvite", "orgUnlink", "orgRemove", "orgLeave", "orgCopy", "tLeave", "setLvl", "refreshLvq", "setCal", "setCalDay", "qrOpen", "qrDownload", "playersOpen", "playerShow", "playersFilter", "playersRender", "setFmt", "planSet", "planAdd", "planDel", "nextPhase", "phaseShow", "goHome", "homeStart", "homeStartOk", "homeResume", "homeSet", "homeFilter", "listaForm", "listaTog", "listaAll", "setDE", "setThird", "setK3", "copyEmbed", "setSelfRep", "resOk", "resNo", "resSend", "spLogo", "shareImg", "myTorneos", "tOpen", "tNew", "tDel", "tDelOk", "newsAdd", "newsDel", "spAdd", "spDel", "applyUpdate", "askDelete", "authSwitch", "autoForm", "autoRun", "autoSet", "buyPremium", "clearPreset", "clickEl", "closeModal", "closeNews", "copyLink", "delAccount", "delPrize", "dirMore", "dirSet", "doAuth", "draw", "exportData", "exportIcs", "genNext", "genRound", "ligaToKO", "loadRegs", "logout", "lvAll", "lvlForm", "mailForm", "modForm", "modSet", "moveTeam", "openAuth", "openPortal", "openPub", "pTpl", "paywall", "pfAdd", "pfSet", "pfTitle", "pickAv", "pickLogo", "pickMode", "pickModeVal", "profForm", "publishLink", "pwForm", "regDel", "regImport", "regSet", "regSubmit", "reportOpen", "reportSend", "reset", "resetPw", "rmAv", "runAsk", "saveDemoName", "saveLvl", "saveMail", "saveProf", "savePw", "saveTeam", "selectEl", "set", "setCalF", "setDrawMode", "setGame", "setInfo", "setKO", "setLiga", "setListed", "setName", "setNext", "setPremium", "setPrize", "setPv", "setReg", "setRule", "setScore", "setText", "share", "showNews", "swissToKO", "teamForm", "tfColor", "tfLogoClear", "tfPrev", "tutoOpen", "unpublishLink", "whenClear", "whenForm", "whenSave", "welcomeGo"]);
 function splitTop(t,sep){
   const out=[];let d=0,q=null,cur='';
   for(let k=0;k<t.length;k++){const c=t[k];
@@ -529,7 +529,7 @@ function statusBar(){
   const e=estado(),i=inf(),f=fmtDate(i.start),g=fmtDate(i.end);
   const gm=findGame(S.game)||{k:'x',n:S.game||'',cat:'',al:[]},L=allMatches().filter(x=>x.m.a!=null&&x.m.b!=null&&x.m.a!==-1&&x.m.b!==-1),pj=L.filter(x=>played(x.m)).length,tot=L.length,pc=tot?Math.round(pj*100/tot):0;
   return `<div class="sbar"><div class="sbar-art">${gArt(gm,'s')}</div><div class="sbar-tx"><span class="kicker">${esc(S.game||'')}${f?` · ${esc(f)}${g&&g!==f?' – '+esc(g):''}`:''}</span><b class="sbar-n">${esc(S.name)}</b>
-  ${tot?`<div class="prog" role="progressbar" aria-valuemin="0" aria-valuemax="${tot}" aria-valuenow="${pj}" aria-label="Partidos jugados"><i style="width:${pc}%"></i></div><span class="small">${pj} de ${tot} partidos jugados</span>`:`<span class="small">${(S.teams||[]).length} participantes</span>`}</div><span class="st ${e.c}">${e.t}</span></div>`;
+  ${tot?`<div class="prog" role="progressbar" aria-valuemin="0" aria-valuemax="${tot}" aria-valuenow="${pj}" aria-label="Partidos jugados"><i style="width:${pc}%"></i></div><span class="small">${pj} de ${tot} partidos jugados</span>`:`<span class="small">${(S.teams||[]).length} participantes</span>`}</div><div class="sbar-side"><span class="st ${e.c}">${e.t}</span>${pubBtn()}</div></div>`;
 }
 function statusBarOld(){
   const e=estado(),i=inf(),f=fmtDate(i.start),g=fmtDate(i.end);
@@ -997,7 +997,7 @@ function countdown(){
 
 
 /* ===== Compartir como imagen, estadísticas y logos de patrocinadores ===== */
-function shareBtns(){return `<div class="card noro sharecard"><div class="row"><button class="gold" data-click="share()">Copiar resultados${S.premium?'':' (Premium)'}</button><button class="gold" data-click="shareImg()">Descargar imagen${S.premium?'':' (Premium)'}</button><button class="gold" data-click="exportPdf()">Exportar a PDF${S.premium?'':' (Premium)'}</button></div><div class="row" style="margin-top:8px"><button class="sec" data-click="waOpen()">Mandar por WhatsApp</button><button class="sec" data-click="tvOpen()">Modo TV (tele o proyector)</button></div>${RO?'':'<div class="row" style="margin-top:8px"><button class="sec" data-click="dupT()">Duplicar torneo (para la próxima vez)</button></div>'}</div>`}
+function shareBtns(){return `<div class="card noro sharecard">${!RO&&CFG.url?`<div class="row" style="margin-bottom:8px"><button data-click="pubOpen()">${S.pub&&S.pub.code?'Enlace del torneo (copiar, QR, WhatsApp)':'Publicar el torneo con un enlace'}</button></div>`:''}<div class="row"><button class="gold" data-click="share()">Copiar resultados${S.premium?'':' (Premium)'}</button><button class="gold" data-click="shareImg()">Descargar imagen${S.premium?'':' (Premium)'}</button><button class="gold" data-click="exportPdf()">Exportar a PDF${S.premium?'':' (Premium)'}</button></div><div class="row" style="margin-top:8px"><button class="sec" data-click="waOpen()">Mandar por WhatsApp</button><button class="sec" data-click="tvOpen()">Modo TV (tele o proyector)</button></div>${RO?'':'<div class="row" style="margin-top:8px"><button class="sec" data-click="dupT()">Duplicar torneo (para la próxima vez)</button></div>'}</div>`}
 async function shareImg(){
   if(!S.premium)return paywall('Compartir resultados es una función Premium.');
   const B=brand(),AC=B.c||'#9BEA1C',O=inf().org;
@@ -1470,7 +1470,8 @@ function setupHero(){
   const stat=(v,l)=>`<div class="hstat"><b>${v}</b><span>${l}</span></div>`;
   return `<section class="shero"><div class="shero-art">${gArt(g,'h')}</div><div class="shero-tx">
   <span class="kicker">${esc(g.n||'Juego o deporte sin elegir')}</span><h2>${esc(S.name)}</h2>
-  <div class="hstats">${stat(n,t!==n?`presentes de ${t}`:'participantes')}${stat(esc(fm),'formato')}${stat(esc(md),'modo')}${S.format=='grupos'?stat(+S.groups,'grupos'):''}</div></div>
+  <div class="hstats">${stat(n,t!==n?`presentes de ${t}`:'participantes')}${stat(esc(fm),'formato')}${stat(esc(md),'modo')}${S.format=='grupos'?stat(+S.groups,'grupos'):''}</div>
+  ${pubBtn()?`<div style="margin-top:12px">${pubBtn()}</div>`:''}</div>
   <span class="st next">En preparación</span></section>`;
 }
 
@@ -2412,6 +2413,37 @@ async function porraVote(key,a,b,p){
   }catch(e){notice('No se pudo guardar tu apuesta. Revisa la conexión.')}finally{porra.sending=false}
 }
 
+/* ===== Publicar el torneo: botón visible en todas las pestañas ===== */
+function pubBtn(){
+  if(RO||DIR||!CFG.url||(user&&curId&&!curOwn&&!(S.pub&&S.pub.code)))return '';
+  const on=S.pub&&S.pub.code;
+  return `<button class="pubbtn${on?' on':''}" data-click="pubOpen()" aria-label="${on?'Compartir el torneo':'Publicar el torneo con un enlace'}"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="${on?'M15 5l4 4-4 4M19 9H9a5 5 0 0 0-5 5v1':'M12 3v12M7 8l5-5 5 5M5 15v4h14v-4'}" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>${on?'Compartir':'Publicar'}</button>`;
+}
+async function pubOpen(){
+  if(!CFG.url)return notice('Para publicar el torneo hace falta la versión con servidor.');
+  if(!sb||!user)return askAccount('share');
+  if(!(S.pub&&S.pub.code)){
+    if(user&&curId&&!curOwn)return notice('El enlace público lo crea quien organizó el torneo.');
+    $('modalBody').innerHTML='<h2>Publicando…</h2><p class="small">Creando el enlace de tu torneo.</p>';$('modal').classList.add('on');
+    await publishLink();if(!(S.pub&&S.pub.code))return;
+  }
+  const u=pubUrl(S.pub.code);let qr='';
+  try{await loadQR();const q=qrcode(0,'M');q.addData(u);q.make();qr=q.createDataURL(5,2)}catch(e){}
+  $('modalBody').innerHTML=`<h2>Tu torneo está publicado</h2>
+  <p class="small">Cualquiera con este enlace ve la clasificación, los partidos y los resultados en directo, sin crear cuenta.</p>
+  <label for="pub-u2">Enlace del torneo</label><input id="pub-u2" readonly value="${esc(u)}" data-focus="selectEl(this)">
+  <div class="row" style="margin-top:8px"><button data-click="copyLink()">Copiar enlace</button><button class="sec" data-click="pubWhats()">Mandar por WhatsApp</button></div>
+  ${qr?`<img class="qrimg" src="${qr}" alt="Código QR del torneo" style="max-width:220px;margin:12px auto 0;display:block">`:''}
+  <div class="row" style="margin-top:12px"><button class="sec" data-click="openPub()">Ver la página</button><button class="sec" data-click="pubMore()">Más opciones</button></div>`;
+  $('modal').classList.add('on');
+}
+function pubWhats(){
+  const u=pubUrl(S.pub.code),t=`${S.name} · ${S.game}\nSigue el torneo en directo: ${u}`;
+  if(navigator.share){navigator.share({text:t}).catch(()=>{});return}
+  const a=document.createElement('a');a.href='https://wa.me/?text='+encodeURIComponent(t);a.target='_blank';a.rel='noopener noreferrer';document.body.appendChild(a);a.click();a.remove();
+}
+function pubMore(){closeModal();HOME=false;S.step=0;render();setTimeout(()=>{const c=$('tt-publico');if(c)c.scrollIntoView({block:'start',behavior:'smooth'})},60)}
+
 /* ===== Modo TV: pantalla grande para la tele o el proyector ===== */
 const TVQ=(()=>{try{return new URLSearchParams(location.search).get('tv')==='1'}catch(e){return false}})();
 let TV=false,tvPage=0,tvRot=null,tvClk=null,tvQR='';
@@ -2676,7 +2708,7 @@ async function regImport(){
 const regSt={pending:['Pendiente',''],approved:['Aprobada','live'],rejected:['Rechazada','']};
 function regCard(){
   if(!CFG.url)return '';
-  if(!(S.pub&&S.pub.code))return `<div class="card" id="tt-inscr"><h2>Inscripciones</h2><p class="small">Los jugadores se apuntan desde la página pública del torneo, sin crear cuenta. Primero crea el enlace público.</p><div class="row"><button data-click="publishLink()">${user?'Crear enlace público':'Entrar para compartir'}</button></div></div>`;
+  if(!(S.pub&&S.pub.code))return `<div class="card" id="tt-inscr"><h2>Inscripciones</h2><p class="small">Los jugadores se apuntan desde la página pública del torneo, sin crear cuenta. Primero crea el enlace público.</p><div class="row"><button data-click="pubOpen()">${user?'Publicar el torneo':'Entrar para publicar'}</button></div></div>`;
   const r=rg(),ap=regs.filter(x=>x.status=='approved').length,pe=regs.filter(x=>x.status=='pending').length,nuevos=regs.filter(x=>x.status=='approved'&&!x.imported).length;
   const chips=(k,a,b)=>`<div class="chips"><div class="chip ${r[k]?'on':''}" data-click="setReg('${k}',true)">${a}</div><div class="chip ${!r[k]?'on':''}" data-click="setReg('${k}',false)">${b}</div></div>`;
   return `<div class="card" id="tt-inscr"><h2>Inscripciones</h2>
@@ -2938,7 +2970,7 @@ function pubCard(){
     <textarea id="pub-emb" readonly style="min-height:70px" data-focus="selectEl(this)">${esc(embedCode())}</textarea>
     <div class="row" style="margin-top:6px"><button class="sec" data-click="copyEmbed()">Copiar código</button></div></details>
     <div class="row"><button data-click="copyLink()">Copiar enlace</button><button class="sec" data-click="qrOpen()">Código QR</button><button class="sec" data-click="openPub()">Ver página</button><button class="sec" data-click="unpublishLink()">Dejar de compartir</button></div>`
-  :`<div class="row"><button data-click="publishLink()">${user?'Crear enlace público':'Entrar para compartir'}</button></div>`}</div>`;
+  :`<div class="row"><button data-click="pubOpen()">${user?'Publicar el torneo':'Entrar para publicar'}</button></div>`}</div>`;
 }
 function openAuth(){
   if(user){accountHome();
@@ -3126,7 +3158,7 @@ function confetti(){
 }
 
 /* ===== Versiones, novedades y tutorial ===== */
-const APP_VERSION='1.42.0';
+const APP_VERSION='1.42.1';
 const vcmp=(a,b)=>{const x=String(a).split('.').map(Number),y=String(b).split('.').map(Number);for(let i=0;i<3;i++){const d=(x[i]||0)-(y[i]||0);if(d)return d}return 0};
 const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
 const lsSet=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};

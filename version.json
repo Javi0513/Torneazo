@@ -1,6 +1,13 @@
 {
-  "version": "1.42.0",
+  "version": "1.42.1",
   "historial": [
+    {
+      "version": "1.42.1",
+      "fecha": "08/12/2026",
+      "cambios": [
+        "Botón «Publicar» arriba en todas las pestañas: publica tu torneo y comparte el enlace, el QR o WhatsApp en un toque."
+      ]
+    },
     {
       "version": "1.42.0",
       "fecha": "20/11/2026",

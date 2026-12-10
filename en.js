@@ -956,7 +956,9 @@ window.TZ_EN={
 "Publicar el torneo": "Publish the tournament",
 "Entrar para publicar": "Log in to publish",
 "El enlace público lo crea quien organizó el torneo.": "The public link is created by whoever organized the tournament.",
-"Para publicar el torneo hace falta la versión con servidor.": "Publishing the tournament needs the server version."
+"Para publicar el torneo hace falta la versión con servidor.": "Publishing the tournament needs the server version.",
+"En ordenador, los botones de «Página pública» e «Inscripciones» ya no se cortan.": "On computers, the «Public page» and «Sign-ups» buttons are no longer cut off.",
+"En ordenador, la columna de participantes se puede bajar hasta el final aunque abras «Nivel de cada jugador».": "On computers, the players column scrolls all the way down even when «Each player's level» is open."
 };
 window.TZ_ENRX=[
  [/^Grupo de (.+)$/,'Team $1'],

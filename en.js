@@ -1064,9 +1064,18 @@ window.TZ_EN={
 "Grupos, cruces y horarios salen solos.": "Groups, matchups and times are made for you.",
 "Comparte y juega": "Share and play",
 "Manda el enlace por WhatsApp y apunta los resultados.": "Send the link on WhatsApp and enter the results.",
-"O empieza eligiendo el juego": "Or start by choosing the game"
+"O empieza eligiendo el juego": "Or start by choosing the game",
+"Borrar": "Delete",
+"Borrar este torneo": "Delete this tournament",
+"Dejar de organizar este torneo": "Stop organising this tournament",
+"Dejar este torneo": "Leave this tournament",
+"Lo organiza otra persona, así que no lo puedes borrar. Puedes dejar de organizarlo y desaparecerá de tus torneos.": "Someone else organises it, so you can't delete it. You can stop organising it and it will disappear from your tournaments.",
+"Dejar de organizarlo": "Stop organising it",
+"¿Borrar este torneo?": "Delete this tournament?",
+"Sí, borrar": "Yes, delete"
 };
 window.TZ_ENRX=[
+ [/^Se borra para siempre «(.+)»( con sus (\d+) participantes)?, los partidos y los resultados(, y su página pública deja de funcionar)?\. No se puede deshacer\.$/,(m,a,b,c,d)=>'This permanently deletes “'+a+'”'+(b?' with its '+c+' players':'')+', the games and the results'+(d?', and its public page stops working':'')+'. This can\'t be undone.'],
  [/^Grupo de (.+)$/,'Team $1'],
  [/^Nivel de (.+)$/,"$1's level"],
  [/^Resultado de por definir$/,'Score for TBD'],

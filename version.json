@@ -1,6 +1,14 @@
 {
-  "version": "1.43.0",
+  "version": "1.43.1",
   "historial": [
+    {
+      "version": "1.43.1",
+      "fecha": "10/12/2026",
+      "cambios": [
+        "Botón «Borrar» siempre a mano: arriba en cada torneo, en Configurar y en la portada.",
+        "Antes de borrar te pide confirmación y te dice qué se pierde."
+      ]
+    },
     {
       "version": "1.43.0",
       "fecha": "10/12/2026",

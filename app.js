@@ -1,7 +1,7 @@
 /* TORNEAZO · lógica de la app.
    Los eventos se atienden aquí (data-click, data-change, data-input, data-focus) y no con código
    dentro del HTML, así la política de seguridad puede prohibir los scripts en línea. */
-const OK_FN=new Set(["accountHome", "wizOpen", "wizClose", "wizGame", "wizSet", "wizBack", "wizGo", "wizNext", "wizFilter", "wizFinish", "guideOff", "guideGo", "pubOpen", "pubWhats", "pubMore", "setPorra", "porraName", "porraVote", "setTeamReg", "regTeamSubmit", "setLang", "pubPlayer", "pubPlayerShare", "arbOn", "arbOff", "arbCopy", "arbQR", "setArbCourt", "arbName", "arbSend", "setSeason", "seasonOpen", "oavOn", "oavOff", "dcSave", "dcOff", "dcTest", "drawGo", "dfxEnd", "strAdd", "strDel", "askAccount", "askGo", "guestLater", "guestKeep", "guestDrop", "goBack", "modalX", "adminOpen", "setPlySort", "setBrandC", "brandClear", "brandLogo", "setMe", "waOpen", "waSend", "setSelfCk", "ckApply", "ckReset", "ckSend", "ckOther", "tvOpen", "tvClose", "tvFull", "tvNext", "dupT", "dupOk", "exportPdf", "openCode", "avisosOn", "avisosOff", "orgInvite", "orgUnlink", "orgRemove", "orgLeave", "orgCopy", "tLeave", "setLvl", "refreshLvq", "setCal", "setCalDay", "qrOpen", "qrDownload", "playersOpen", "playerShow", "playersFilter", "playersRender", "setFmt", "planSet", "planAdd", "planDel", "nextPhase", "phaseShow", "goHome", "homeStart", "homeStartOk", "homeResume", "homeSet", "homeFilter", "listaForm", "listaTog", "listaAll", "setDE", "setThird", "setK3", "copyEmbed", "setSelfRep", "resOk", "resNo", "resSend", "spLogo", "shareImg", "myTorneos", "tOpen", "tNew", "tDel", "tDelOk", "newsAdd", "newsDel", "spAdd", "spDel", "applyUpdate", "askDelete", "authSwitch", "autoForm", "autoRun", "autoSet", "buyPremium", "clearPreset", "clickEl", "closeModal", "closeNews", "copyLink", "delAccount", "delPrize", "dirMore", "dirSet", "doAuth", "draw", "exportData", "exportIcs", "genNext", "genRound", "ligaToKO", "loadRegs", "logout", "lvAll", "lvlForm", "mailForm", "modForm", "modSet", "moveTeam", "openAuth", "openPortal", "openPub", "pTpl", "paywall", "pfAdd", "pfSet", "pfTitle", "pickAv", "pickLogo", "pickMode", "pickModeVal", "profForm", "publishLink", "pwForm", "regDel", "regImport", "regSet", "regSubmit", "reportOpen", "reportSend", "reset", "resetPw", "rmAv", "runAsk", "saveDemoName", "saveLvl", "saveMail", "saveProf", "savePw", "saveTeam", "selectEl", "set", "setCalF", "setDrawMode", "setGame", "setInfo", "setKO", "setLiga", "setListed", "setName", "setNext", "setPremium", "setPrize", "setPv", "setReg", "setRule", "setScore", "setText", "share", "showNews", "swissToKO", "teamForm", "tfColor", "tfLogoClear", "tfPrev", "tutoOpen", "unpublishLink", "whenClear", "whenForm", "whenSave", "welcomeGo"]);
+const OK_FN=new Set(["accountHome", "delCur", "delCurOk", "wizOpen", "wizClose", "wizGame", "wizSet", "wizBack", "wizGo", "wizNext", "wizFilter", "wizFinish", "guideOff", "guideGo", "pubOpen", "pubWhats", "pubMore", "setPorra", "porraName", "porraVote", "setTeamReg", "regTeamSubmit", "setLang", "pubPlayer", "pubPlayerShare", "arbOn", "arbOff", "arbCopy", "arbQR", "setArbCourt", "arbName", "arbSend", "setSeason", "seasonOpen", "oavOn", "oavOff", "dcSave", "dcOff", "dcTest", "drawGo", "dfxEnd", "strAdd", "strDel", "askAccount", "askGo", "guestLater", "guestKeep", "guestDrop", "goBack", "modalX", "adminOpen", "setPlySort", "setBrandC", "brandClear", "brandLogo", "setMe", "waOpen", "waSend", "setSelfCk", "ckApply", "ckReset", "ckSend", "ckOther", "tvOpen", "tvClose", "tvFull", "tvNext", "dupT", "dupOk", "exportPdf", "openCode", "avisosOn", "avisosOff", "orgInvite", "orgUnlink", "orgRemove", "orgLeave", "orgCopy", "tLeave", "setLvl", "refreshLvq", "setCal", "setCalDay", "qrOpen", "qrDownload", "playersOpen", "playerShow", "playersFilter", "playersRender", "setFmt", "planSet", "planAdd", "planDel", "nextPhase", "phaseShow", "goHome", "homeStart", "homeStartOk", "homeResume", "homeSet", "homeFilter", "listaForm", "listaTog", "listaAll", "setDE", "setThird", "setK3", "copyEmbed", "setSelfRep", "resOk", "resNo", "resSend", "spLogo", "shareImg", "myTorneos", "tOpen", "tNew", "tDel", "tDelOk", "newsAdd", "newsDel", "spAdd", "spDel", "applyUpdate", "askDelete", "authSwitch", "autoForm", "autoRun", "autoSet", "buyPremium", "clearPreset", "clickEl", "closeModal", "closeNews", "copyLink", "delAccount", "delPrize", "dirMore", "dirSet", "doAuth", "draw", "exportData", "exportIcs", "genNext", "genRound", "ligaToKO", "loadRegs", "logout", "lvAll", "lvlForm", "mailForm", "modForm", "modSet", "moveTeam", "openAuth", "openPortal", "openPub", "pTpl", "paywall", "pfAdd", "pfSet", "pfTitle", "pickAv", "pickLogo", "pickMode", "pickModeVal", "profForm", "publishLink", "pwForm", "regDel", "regImport", "regSet", "regSubmit", "reportOpen", "reportSend", "reset", "resetPw", "rmAv", "runAsk", "saveDemoName", "saveLvl", "saveMail", "saveProf", "savePw", "saveTeam", "selectEl", "set", "setCalF", "setDrawMode", "setGame", "setInfo", "setKO", "setLiga", "setListed", "setName", "setNext", "setPremium", "setPrize", "setPv", "setReg", "setRule", "setScore", "setText", "share", "showNews", "swissToKO", "teamForm", "tfColor", "tfLogoClear", "tfPrev", "tutoOpen", "unpublishLink", "whenClear", "whenForm", "whenSave", "welcomeGo"]);
 function splitTop(t,sep){
   const out=[];let d=0,q=null,cur='';
   for(let k=0;k<t.length;k++){const c=t[k];
@@ -529,7 +529,7 @@ function statusBar(){
   const e=estado(),i=inf(),f=fmtDate(i.start),g=fmtDate(i.end);
   const gm=findGame(S.game)||{k:'x',n:S.game||'',cat:'',al:[]},L=allMatches().filter(x=>x.m.a!=null&&x.m.b!=null&&x.m.a!==-1&&x.m.b!==-1),pj=L.filter(x=>played(x.m)).length,tot=L.length,pc=tot?Math.round(pj*100/tot):0;
   return `<div class="sbar"><div class="sbar-art">${gArt(gm,'s')}</div><div class="sbar-tx"><span class="kicker">${esc(S.game||'')}${f?` · ${esc(f)}${g&&g!==f?' – '+esc(g):''}`:''}</span><b class="sbar-n">${esc(S.name)}</b>
-  ${tot?`<div class="prog" role="progressbar" aria-valuemin="0" aria-valuemax="${tot}" aria-valuenow="${pj}" aria-label="Partidos jugados"><i style="width:${pc}%"></i></div><span class="small">${pj} de ${tot} partidos jugados</span>`:`<span class="small">${(S.teams||[]).length} participantes</span>`}</div><div class="sbar-side"><span class="st ${e.c}">${e.t}</span>${pubBtn()}</div></div>`;
+  ${tot?`<div class="prog" role="progressbar" aria-valuemin="0" aria-valuemax="${tot}" aria-valuenow="${pj}" aria-label="Partidos jugados"><i style="width:${pc}%"></i></div><span class="small">${pj} de ${tot} partidos jugados</span>`:`<span class="small">${(S.teams||[]).length} participantes</span>`}</div><div class="sbar-side"><span class="st ${e.c}">${e.t}</span>${pubBtn()}${delBtn()}</div></div>`;
 }
 function statusBarOld(){
   const e=estado(),i=inf(),f=fmtDate(i.start),g=fmtDate(i.end);
@@ -944,6 +944,35 @@ async function tDelOk(id){
   await listT();
   if(id==curId){clearTimeout(saveT);curId=null;const n=myT[0];if(n)await loadT(n.id);else{const p=S.premium;S=def();S.premium=p;HOME=true;try{localStorage.setItem('torneazo',JSON.stringify(S))}catch(e){}}render()}
   myTorneos(true);
+}
+/* ===== Borrar el torneo abierto (botón siempre a mano) ===== */
+const TRASH='<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13M10 11v6M14 11v6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function delBtn(){
+  if(RO||DIR)return '';
+  const shared=user&&curId&&!curOwn;
+  return `<button class="delbtn" data-click="delCur()" aria-label="${shared?'Dejar de organizar este torneo':'Borrar este torneo'}" title="${shared?'Dejar de organizar este torneo':'Borrar este torneo'}">${TRASH}<span>${shared?'Salir':'Borrar'}</span></button>`;
+}
+function delCur(){
+  if(user&&curId&&!curOwn){
+    $('modalBody').innerHTML=`<h2>Dejar este torneo</h2><p>Lo organiza otra persona, así que no lo puedes borrar. Puedes dejar de organizarlo y desaparecerá de tus torneos.</p>
+    <div class="row"><button class="danger" data-click="tLeave('${esc(curId)}')">Dejar de organizarlo</button><button class="sec" data-click="closeModal()">Cancelar</button></div>`;
+  }else{
+    const pub=!!(S.pub&&S.pub.code),n=names().length;
+    $('modalBody').innerHTML=`<h2>¿Borrar este torneo?</h2><p>Se borra para siempre «${esc(S.name||'Mi torneo')}»${n?` con sus ${n} participantes`:''}, los partidos y los resultados${pub?', y su página pública deja de funcionar':''}. No se puede deshacer.</p>
+    <div class="row"><button class="danger" data-click="delCurOk()">Sí, borrar</button><button class="sec" data-click="closeModal()">Cancelar</button></div>`;
+  }
+  $('modal').classList.add('on');
+}
+async function delCurOk(){
+  if(user&&curId&&curOwn&&sb){
+    clearTimeout(saveT);saveT=null;
+    const r=await sb.from('tournaments').delete().eq('id',curId);
+    if(r&&r.error)return notice('No se pudo borrar. Inténtalo de nuevo.');
+    await listT().catch(()=>{});
+  }
+  const p=S.premium;curId=null;curRev=null;curBase=null;curOwn=true;S=def();S.premium=p;HOME=true;
+  try{localStorage.setItem('torneazo',JSON.stringify(S));localStorage.removeItem('torneazo_guest')}catch(e){}
+  closeModal();render();scrollTo(0,0);
 }
 /* ===== Noticias y patrocinadores ===== */
 const nws=()=>Array.isArray(S.news)?S.news:[];
@@ -1449,7 +1478,7 @@ function viewHome(){
      <div class="row act-in"><input id="oc-i" placeholder="Enlace o código" autocomplete="off" aria-label="Enlace o código del torneo"><button class="sec" data-click="openCode()">Abrir</button></div><div class="err" id="oc-m" role="alert"></div></div>
    ${user&&sb?`<button class="act" data-click="myTorneos()">${ico('M4 6h16M4 12h16M4 18h10')}<b>Mis torneos</b><span>Los que tienes guardados en tu cuenta</span></button>`:`<a class="act" href="${esc(location.pathname)}?directorio">${ico('M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM21 21l-4.3-4.3')}<b>Torneos públicos</b><span>Mira los que se están jugando y apúntate</span></a>`}
   </div>
-  ${cur?`<button class="resume" data-click="homeResume()"><span>Seguir con</span><b>${esc(String(S.name).slice(0,40))}</b><i aria-hidden="true">→</i></button>`:''}</section>
+  ${cur?`<div class="resume-row"><button class="resume" data-click="homeResume()"><span>Seguir con</span><b>${esc(String(S.name).slice(0,40))}</b><i aria-hidden="true">→</i></button>${delBtn()}</div>`:''}</section>
   <section class="how"><h3 class="hsec">Cómo funciona</h3><ol>
    <li><b>1</b><span><strong>Elige el juego</strong>Videojuego o deporte: la app ajusta los puntos y los equipos.</span></li>
    <li><b>2</b><span><strong>Apunta a los jugadores</strong>Escribe los nombres o que se apunten ellos con un enlace.</span></li>
@@ -1483,7 +1512,7 @@ function setupHero(){
   return `<section class="shero"><div class="shero-art">${gArt(g,'h')}</div><div class="shero-tx">
   <span class="kicker">${esc(g.n||'Juego o deporte sin elegir')}</span><h2>${esc(S.name)}</h2>
   <div class="hstats">${stat(n,t!==n?`presentes de ${t}`:'participantes')}${stat(esc(fm),'formato')}${stat(esc(md),'modo')}${S.format=='grupos'?stat(+S.groups,'grupos'):''}</div>
-  ${pubBtn()?`<div style="margin-top:12px">${pubBtn()}</div>`:''}</div>
+  <div class="shero-act">${pubBtn()}${delBtn()}</div></div>
   <span class="st next">En preparación</span></section>`;
 }
 
@@ -3318,7 +3347,7 @@ function confetti(){
 }
 
 /* ===== Versiones, novedades y tutorial ===== */
-const APP_VERSION='1.43.0';
+const APP_VERSION='1.43.1';
 const vcmp=(a,b)=>{const x=String(a).split('.').map(Number),y=String(b).split('.').map(Number);for(let i=0;i<3;i++){const d=(x[i]||0)-(y[i]||0);if(d)return d}return 0};
 const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
 const lsSet=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};

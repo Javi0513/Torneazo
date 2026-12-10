@@ -1,7 +1,7 @@
 /* TORNEAZO · lógica de la app.
    Los eventos se atienden aquí (data-click, data-change, data-input, data-focus) y no con código
    dentro del HTML, así la política de seguridad puede prohibir los scripts en línea. */
-const OK_FN=new Set(["accountHome", "pubOpen", "pubWhats", "pubMore", "setPorra", "porraName", "porraVote", "setTeamReg", "regTeamSubmit", "setLang", "pubPlayer", "pubPlayerShare", "arbOn", "arbOff", "arbCopy", "arbQR", "setArbCourt", "arbName", "arbSend", "setSeason", "seasonOpen", "oavOn", "oavOff", "dcSave", "dcOff", "dcTest", "drawGo", "dfxEnd", "strAdd", "strDel", "askAccount", "askGo", "guestLater", "guestKeep", "guestDrop", "goBack", "modalX", "adminOpen", "setPlySort", "setBrandC", "brandClear", "brandLogo", "setMe", "waOpen", "waSend", "setSelfCk", "ckApply", "ckReset", "ckSend", "ckOther", "tvOpen", "tvClose", "tvFull", "tvNext", "dupT", "dupOk", "exportPdf", "openCode", "avisosOn", "avisosOff", "orgInvite", "orgUnlink", "orgRemove", "orgLeave", "orgCopy", "tLeave", "setLvl", "refreshLvq", "setCal", "setCalDay", "qrOpen", "qrDownload", "playersOpen", "playerShow", "playersFilter", "playersRender", "setFmt", "planSet", "planAdd", "planDel", "nextPhase", "phaseShow", "goHome", "homeStart", "homeStartOk", "homeResume", "homeSet", "homeFilter", "listaForm", "listaTog", "listaAll", "setDE", "setThird", "setK3", "copyEmbed", "setSelfRep", "resOk", "resNo", "resSend", "spLogo", "shareImg", "myTorneos", "tOpen", "tNew", "tDel", "tDelOk", "newsAdd", "newsDel", "spAdd", "spDel", "applyUpdate", "askDelete", "authSwitch", "autoForm", "autoRun", "autoSet", "buyPremium", "clearPreset", "clickEl", "closeModal", "closeNews", "copyLink", "delAccount", "delPrize", "dirMore", "dirSet", "doAuth", "draw", "exportData", "exportIcs", "genNext", "genRound", "ligaToKO", "loadRegs", "logout", "lvAll", "lvlForm", "mailForm", "modForm", "modSet", "moveTeam", "openAuth", "openPortal", "openPub", "pTpl", "paywall", "pfAdd", "pfSet", "pfTitle", "pickAv", "pickLogo", "pickMode", "pickModeVal", "profForm", "publishLink", "pwForm", "regDel", "regImport", "regSet", "regSubmit", "reportOpen", "reportSend", "reset", "resetPw", "rmAv", "runAsk", "saveDemoName", "saveLvl", "saveMail", "saveProf", "savePw", "saveTeam", "selectEl", "set", "setCalF", "setDrawMode", "setGame", "setInfo", "setKO", "setLiga", "setListed", "setName", "setNext", "setPremium", "setPrize", "setPv", "setReg", "setRule", "setScore", "setText", "share", "showNews", "swissToKO", "teamForm", "tfColor", "tfLogoClear", "tfPrev", "tutoOpen", "unpublishLink", "whenClear", "whenForm", "whenSave", "welcomeGo"]);
+const OK_FN=new Set(["accountHome", "wizOpen", "wizClose", "wizGame", "wizSet", "wizBack", "wizGo", "wizNext", "wizFilter", "wizFinish", "guideOff", "guideGo", "pubOpen", "pubWhats", "pubMore", "setPorra", "porraName", "porraVote", "setTeamReg", "regTeamSubmit", "setLang", "pubPlayer", "pubPlayerShare", "arbOn", "arbOff", "arbCopy", "arbQR", "setArbCourt", "arbName", "arbSend", "setSeason", "seasonOpen", "oavOn", "oavOff", "dcSave", "dcOff", "dcTest", "drawGo", "dfxEnd", "strAdd", "strDel", "askAccount", "askGo", "guestLater", "guestKeep", "guestDrop", "goBack", "modalX", "adminOpen", "setPlySort", "setBrandC", "brandClear", "brandLogo", "setMe", "waOpen", "waSend", "setSelfCk", "ckApply", "ckReset", "ckSend", "ckOther", "tvOpen", "tvClose", "tvFull", "tvNext", "dupT", "dupOk", "exportPdf", "openCode", "avisosOn", "avisosOff", "orgInvite", "orgUnlink", "orgRemove", "orgLeave", "orgCopy", "tLeave", "setLvl", "refreshLvq", "setCal", "setCalDay", "qrOpen", "qrDownload", "playersOpen", "playerShow", "playersFilter", "playersRender", "setFmt", "planSet", "planAdd", "planDel", "nextPhase", "phaseShow", "goHome", "homeStart", "homeStartOk", "homeResume", "homeSet", "homeFilter", "listaForm", "listaTog", "listaAll", "setDE", "setThird", "setK3", "copyEmbed", "setSelfRep", "resOk", "resNo", "resSend", "spLogo", "shareImg", "myTorneos", "tOpen", "tNew", "tDel", "tDelOk", "newsAdd", "newsDel", "spAdd", "spDel", "applyUpdate", "askDelete", "authSwitch", "autoForm", "autoRun", "autoSet", "buyPremium", "clearPreset", "clickEl", "closeModal", "closeNews", "copyLink", "delAccount", "delPrize", "dirMore", "dirSet", "doAuth", "draw", "exportData", "exportIcs", "genNext", "genRound", "ligaToKO", "loadRegs", "logout", "lvAll", "lvlForm", "mailForm", "modForm", "modSet", "moveTeam", "openAuth", "openPortal", "openPub", "pTpl", "paywall", "pfAdd", "pfSet", "pfTitle", "pickAv", "pickLogo", "pickMode", "pickModeVal", "profForm", "publishLink", "pwForm", "regDel", "regImport", "regSet", "regSubmit", "reportOpen", "reportSend", "reset", "resetPw", "rmAv", "runAsk", "saveDemoName", "saveLvl", "saveMail", "saveProf", "savePw", "saveTeam", "selectEl", "set", "setCalF", "setDrawMode", "setGame", "setInfo", "setKO", "setLiga", "setListed", "setName", "setNext", "setPremium", "setPrize", "setPv", "setReg", "setRule", "setScore", "setText", "share", "showNews", "swissToKO", "teamForm", "tfColor", "tfLogoClear", "tfPrev", "tutoOpen", "unpublishLink", "whenClear", "whenForm", "whenSave", "welcomeGo"]);
 function splitTop(t,sep){
   const out=[];let d=0,q=null,cur='';
   for(let k=0;k<t.length;k++){const c=t[k];
@@ -681,6 +681,7 @@ function render(){
   ${DIR||(HOME&&!RO)?'':`<nav class="tabs" aria-label="Fases del torneo">${tabs.map((t,i)=>`<div class="tab ${S.step==steps[i]?'on':''} ${has[i]?'':'off'}"${i==4?' id="tt-tab-premios"':''} data-click="${has[i]?`set('step',${steps[i]})`:''}">${t}</div>`).join('')}</nav>`}`;
   h+=backBtn();
   if(!DIR&&!(HOME&&!RO)&&!(!RO&&S.step==0)&&(!RO||(roState=='ok'&&S.step!=10)))h+=statusBar();
+  if(!RO&&!DIR&&!HOME)h+=guideCard();
   let body='';
   try{body=DIR?viewDir():RO?viewRO():HOME?viewHome():S.step==0?viewSetup():S.step==1?viewDraw():S.step==2?viewMatches():S.step==4?viewPrizes():viewKO()}catch(e){body='<div class="card"><p class="small">No se pudo mostrar esta pantalla.</p></div>'}
   h+=`<div class="view ${DIR?'vDir':HOME&&!RO?'vHome':'v'+S.step}">${body}</div>`;
@@ -1299,6 +1300,7 @@ function backBtn(){const l=backLabel();return l?`<button class="backbtn" data-cl
 function modalX(){if($('modalBody').querySelector('[data-click^="closeNews"]'))return closeNews();closeModal()}
 function goBack(){
   if($('dfx')){dfxEnd();return true}
+  if(W){wizBack();return true}
   if(tutI>=0){tutoEnd();return true}
   if(TV){tvClose();return true}
   if(modalOn()){
@@ -1408,10 +1410,9 @@ function homeFilter(v){const q=norm(String(v||''));document.querySelectorAll('.g
 const busyT=()=>(S.teams||[]).length>0||names().length>0;
 function homeStart(k){
   const g=k?G.find(x=>x.k==k):null;if(k&&!g)return;
-  if(!busyT())return homeStartOk(k);
-  if(user&&S.premium&&curId){tNew().then(()=>homeStartOk(k));return}
+  if(!busyT()||(user&&S.premium))return wizOpen(k);
   $('modalBody').innerHTML=`<h2>Empezar un torneo nuevo</h2><p>Ya tienes un torneo en marcha («${esc(S.name)}»). Si empiezas otro, se borra el actual.${user&&!S.premium?' Con Premium puedes guardar todos los que quieras.':''}</p>
-  <div class="row"><button data-click="homeStartOk('${esc(k||'')}')">Empezar uno nuevo</button><button class="sec" data-click="homeResume()">Seguir con el actual</button></div>`;
+  <div class="row"><button data-click="wizOpen('${esc(k||'')}')">Empezar uno nuevo</button><button class="sec" data-click="homeResume()">Seguir con el actual</button></div>`;
   $('modal').classList.add('on');
 }
 function homeStartOk(k){
@@ -1439,15 +1440,26 @@ function viewHome(){
   if(homeFeat==null)homeFeatLoad();
   const list=G.filter(g=>homeCat=='all'||homeKind(g)==homeCat),cur=busyT();
   const feat=(homeFeat&&homeFeat.length?homeFeat.slice(0,6).map(featCard):PROMOS.map(promoCard)).join('');
-  return `${cur?guestCard():''}<section class="hero"><h2>${LANG==='en'?'Compete in tournaments of your favourite <span>games</span> and <span>sports</span>':'Compite en torneos de tus <span>juegos</span> y <span>deportes</span> favoritos'}</h2>
-  <p>Elige qué se juega, apunta a los participantes y TORNEAZO hace el sorteo, los partidos y la clasificación.</p>
-  <div class="row"><button data-click="homeStart('')">Crear torneo</button>${cur?`<button class="sec" data-click="homeResume()">Seguir con «${esc(String(S.name).slice(0,28))}»</button>`:`<a class="btnlink sec" href="${esc(location.pathname)}?directorio">Ver torneos públicos</a>`}</div></section>
-  <section class="opencode"><label for="oc-i">¿Tienes el enlace o el código de un torneo?</label><div class="row"><input id="oc-i" placeholder="Pega aquí el enlace o el código" autocomplete="off"><button class="sec" data-click="openCode()">Abrir</button></div><div class="err" id="oc-m" role="alert"></div></section>
-  <section><h3 class="hsec">${homeFeat&&homeFeat.length?'Torneos destacados':'Ideas para empezar'}</h3><div class="feats">${feat}</div></section>
-  <section><div class="hbar"><h3 class="hsec">¿Qué se juega?</h3><input type="search" aria-label="Busca un juego o deporte" placeholder="Busca un juego o deporte" data-input="homeFilter(this.value)"></div>
+  const ico=p=>`<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="${p}" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  return `${cur?guestCard():''}<section class="hero hero2"><h2>${LANG==='en'?'Your tournament, <span>ready in a minute</span>':'Tu torneo, <span>listo en un minuto</span>'}</h2>
+  <p>Videojuegos y deportes. TORNEAZO hace el sorteo, los partidos y la clasificación, y te da un enlace para que todos lo sigan en directo.</p>
+  <div class="acts">
+   <button class="act main" data-click="homeStart('')">${ico('M12 5v14M5 12h14')}<b>Crear un torneo</b><span>Paso a paso, en un minuto</span></button>
+   <div class="act">${ico('M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1')}<b>Seguir un torneo</b><span>Pega el enlace o el código que te han pasado</span>
+     <div class="row act-in"><input id="oc-i" placeholder="Enlace o código" autocomplete="off" aria-label="Enlace o código del torneo"><button class="sec" data-click="openCode()">Abrir</button></div><div class="err" id="oc-m" role="alert"></div></div>
+   ${user&&sb?`<button class="act" data-click="myTorneos()">${ico('M4 6h16M4 12h16M4 18h10')}<b>Mis torneos</b><span>Los que tienes guardados en tu cuenta</span></button>`:`<a class="act" href="${esc(location.pathname)}?directorio">${ico('M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM21 21l-4.3-4.3')}<b>Torneos públicos</b><span>Mira los que se están jugando y apúntate</span></a>`}
+  </div>
+  ${cur?`<button class="resume" data-click="homeResume()"><span>Seguir con</span><b>${esc(String(S.name).slice(0,40))}</b><i aria-hidden="true">→</i></button>`:''}</section>
+  <section class="how"><h3 class="hsec">Cómo funciona</h3><ol>
+   <li><b>1</b><span><strong>Elige el juego</strong>Videojuego o deporte: la app ajusta los puntos y los equipos.</span></li>
+   <li><b>2</b><span><strong>Apunta a los jugadores</strong>Escribe los nombres o que se apunten ellos con un enlace.</span></li>
+   <li><b>3</b><span><strong>Haz el sorteo</strong>Grupos, cruces y horarios salen solos.</span></li>
+   <li><b>4</b><span><strong>Comparte y juega</strong>Manda el enlace por WhatsApp y apunta los resultados.</span></li></ol></section>
+  <section><div class="hbar"><h3 class="hsec">O empieza eligiendo el juego</h3><input type="search" aria-label="Busca un juego o deporte" placeholder="Busca un juego o deporte" data-input="homeFilter(this.value)"></div>
   <div class="chips">${[['all','Todo'],['vid','Videojuegos'],['dep','Deportes']].map(([k,l])=>`<div class="chip ${homeCat==k?'on':''}" data-click="homeSet('cat','${k}')">${l}</div>`).join('')}</div>
   <div class="gtiles">${list.map((g,i)=>`<div class="gtile" role="button" tabindex="0" data-n="${esc(norm(g.n+' '+g.al.join(' ')+' '+g.cat))}" data-click="homeStart('${g.k}')" aria-label="${esc(g.n)}">${gArt(g,i)}<span class="gname">${esc(shortName(g))}</span><span class="gcat">${esc(g.cat.replace(/^Videojuego( de)?\s*/,'').replace(/^Deporte de /,'') || 'Videojuego')}</span></div>`).join('')}
-  <div class="gtile gother" role="button" tabindex="0" data-n="otro" data-click="homeStart('')">${gArt({k:'otro'},'o')}<span class="gname">Otro</span><span class="gcat">Cualquier juego o deporte</span></div></div></section>`;
+  <div class="gtile gother" role="button" tabindex="0" data-n="otro" data-click="homeStart('')">${gArt({k:'otro'},'o')}<span class="gname">Otro</span><span class="gcat">Cualquier juego o deporte</span></div></div></section>
+  <section><h3 class="hsec">${homeFeat&&homeFeat.length?'Torneos destacados':'Ideas para empezar'}</h3><div class="feats">${feat}</div></section>`;
 }
 if(!RO&&!DIR&&!(S.teams||[]).length)HOME=true;
 
@@ -2444,6 +2456,154 @@ function pubWhats(){
 }
 function pubMore(){closeModal();HOME=false;S.step=0;render();setTimeout(()=>{const c=$('tt-publico');if(c)c.scrollIntoView({block:'start',behavior:'smooth'})},60)}
 
+/* ===== Asistente para crear un torneo paso a paso ===== */
+const WZ_STEPS=['Juego','Nombre','Participantes','Formato','Cuándo','Listo'];
+let W=null;
+const wzCount=()=>String(W.players||'').split(/[\n,]/).map(x=>x.trim()).filter(Boolean).length;
+const wzTeams=()=>Math.floor(wzCount()/(+W.size||1));
+function wzRec(){const t=wzTeams();if(W.join)return 'grupos';if(t<=2)return 'eliminacion';if(t<=6)return 'liguilla';if(t<=16)return 'grupos';return 'eliminacion'}
+function wizOpen(k){
+  const g=k?G.find(x=>x.k==k):null;
+  W={step:g?1:0,game:g?g.k:'',gameName:g?g.n:'',name:'',size:g?(+g.size||1):1,join:false,players:'',format:'',when:'turnos',date:fmtLocal(new Date()).slice(0,10),time:'18:00',courts:2,q:''};
+  if(g)W.name=wzDefName(g);
+  HOME=true;wizRender();
+}
+function wzDefName(g){return LANG==='en'?trS(shortName(g))+(homeKind(g)=='dep'?' tournament':' cup'):(homeKind(g)=='dep'?'Torneo de ':'Copa de ')+shortName(g)}
+function wizClose(){W=null;const d=$('wiz');if(d)d.remove();document.body.classList.remove('wz-on')}
+function wizGame(k){const g=G.find(x=>x.k==k);if(!g){W.game='';W.gameName=(($('wz-other')||{}).value||'').trim().slice(0,40);if(!W.gameName)return wzErr('Escribe a qué se juega.');W.name=W.name||((LANG==='en'?'':'Torneo de ')+W.gameName);W.size=1}else{W.game=g.k;W.gameName=g.n;W.size=+g.size||1;W.name=wzDefName(g)}W.step=1;wizRender()}
+function wizSet(k,v){if(!W)return;if(k=='size'){const n=+v;if(!S.premium&&!FREE.modes.includes(n))return paywall('Este modo de juego es de la versión Premium.');W.size=n;wizRender();return}
+  if(k=='join'||k=='format'||k=='when'){W[k]=k=='join'?v===true||v==='true':v;wizRender();return}
+  if(k=='courts'){W.courts=Math.max(1,Math.min(12,+v||1));return}
+  W[k]=String(v).slice(0,k=='players'?6000:80);if(k=='players'){const c=$('wz-count');if(c)c.textContent=wzCountText()}}
+function wzCountText(){const n=wzCount(),t=wzTeams(),s=+W.size||1;return n?(s>1?`${n} jugadores · ${t} equipo${t==1?'':'s'} de ${s}${n%s?` (sobran ${n%s})`:''}`:`${n} participante${n==1?'':'s'}`):'Todavía no hay nadie'}
+function wzErr(t){const e=$('wz-err');if(e)e.textContent=t;else notice(t)}
+function wizBack(){if(!W)return;if(W.step==0)return wizClose();W.step--;wizRender()}
+function wizGo(i){W.step=+i;wizRender()}
+function wizNext(){
+  if(!W)return;const s=W.step;
+  if(s==0&&!W.gameName)return wzErr('Elige un juego o deporte.');
+  if(s==1&&!String(W.name).trim())return wzErr('Ponle un nombre al torneo.');
+  if(s==2&&!W.join){const n=wzCount(),sz=+W.size||1;
+    if(wzTeams()<2)return wzErr(sz>1?`Hacen falta al menos ${2*sz} jugadores para formar 2 equipos.`:'Escribe al menos 2 participantes, uno por línea.');
+    if(n%sz)return wzErr(`Con equipos de ${sz} necesitas un número de jugadores múltiplo de ${sz}. Ahora hay ${n}.`);
+    if(!S.premium&&n>FREE.maxPlayers)return paywall(`La versión gratuita permite hasta ${FREE.maxPlayers} participantes.`);
+    if(n>256)return wzErr('Máximo 256 participantes.')}
+  if(s==2&&!W.format)W.format=wzRec();
+  if(s==3&&W.format=='doble'&&!W.join&&wzTeams()<3)return wzErr('La doble eliminación necesita al menos 3 participantes o equipos.');
+  W.step=Math.min(WZ_STEPS.length-1,s+1);wizRender();
+}
+function wzFmtInfo(k){const t=wzTeams(),j=W.join;
+  const d={liguilla:['Todos contra todos','Cada uno juega contra todos los demás. Gana quien más puntos sume. Ideal para pocos jugadores.',j||!t?'':`${t*(t-1)/2} partidos`],
+    grupos:['Grupos y eliminatoria','Como un mundial: primero grupos y los mejores pasan a una eliminatoria hasta la final.',''],
+    eliminacion:['Eliminatoria directa','Cruces a un partido: quien pierde, queda fuera. El más rápido.',j||!t?'':`${Math.max(1,t-1)} partidos`],
+    doble:['Doble eliminación','Hay que perder dos veces para quedar fuera: los que pierden pasan a un cuadro de segunda oportunidad.',j||!t?'':`unos ${Math.max(1,2*t-1)} partidos`],
+    suizo:['Sistema suizo','Varias rondas contra rivales con los mismos puntos. Nadie queda eliminado. Bueno para muchos jugadores.',j||!t?'':`${Math.max(1,Math.ceil(Math.log2(Math.max(2,t))))} rondas`]};
+  return d[k]}
+function wizRender(){
+  if(!W)return;let el=$('wiz');
+  if(!el){el=document.createElement('div');el.id='wiz';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-labelledby','wz-t');document.body.appendChild(el);document.body.classList.add('wz-on')}
+  const s=W.step,n=WZ_STEPS.length;let body='',next='Siguiente';
+  if(s==0){
+    const q=norm(W.q||''),L=G.filter(g=>!q||norm(g.n+' '+g.al.join(' ')+' '+g.cat).includes(q));
+    body=`<h2 id="wz-t">¿A qué se juega?</h2><p class="wz-sub">Elige el videojuego o el deporte. La app ajusta sola los puntos, los equipos y los niveles.</p>
+    <input type="search" id="wz-q" placeholder="Busca: EA FC, pádel, Valorant…" value="${esc(W.q||'')}" data-input="wizFilter(this.value)" aria-label="Buscar juego o deporte">
+    <div class="wz-games" id="wz-games">${L.map((g,i)=>`<button class="wz-g${W.game==g.k?' on':''}" data-click="wizGame('${g.k}')">${gArt(g,'w'+i)}<span>${esc(shortName(g))}</span></button>`).join('')}</div>
+    <details class="wz-other"><summary>¿No está en la lista?</summary><div class="row"><input id="wz-other" maxlength="40" placeholder="Escribe el juego o deporte"><button class="sec" data-click="wizGame('')">Usar este</button></div></details>`;
+    next='';
+  }else if(s==1){
+    body=`<h2 id="wz-t">¿Cómo se llama el torneo?</h2><p class="wz-sub">Es lo que verán todos en la página del torneo.</p>
+    <label for="wz-name">Nombre</label><input id="wz-name" maxlength="80" value="${esc(W.name)}" data-input="wizSet('name',this.value)">
+    <p class="wz-tip">Ejemplos: «Liga de los viernes», «Copa del barrio», «Torneo de Navidad».</p>`;
+  }else if(s==2){
+    const sz=+W.size||1;
+    body=`<h2 id="wz-t">¿Quién juega?</h2>
+    <label>Se juega</label><div class="chips">${Object.entries(MODES).map(([k,l])=>`<div class="chip ${sz==k?'on':''}" data-click="wizSet('size',${k})">${esc(l)}${!S.premium&&!FREE.modes.includes(+k)?LOCK:''}</div>`).join('')}</div>
+    <div class="wz-two">
+      <button class="wz-opt${!W.join?' on':''}" data-click="wizSet('join',false)"><b>Los escribo yo</b><span>Ya sé quién juega: escribo los nombres.</span></button>
+      <button class="wz-opt${W.join?' on':''}" data-click="wizSet('join',true)"><b>Que se apunten con un enlace</b><span>Te damos un enlace para mandar por WhatsApp y cada uno se apunta solo.</span></button>
+    </div>
+    ${W.join?`<p class="wz-tip">Al terminar publicamos el torneo y abrimos las inscripciones${sz>1?' por equipos: el capitán apunta a su equipo':''}. Cuando estén todos, haces el sorteo. Necesitas una cuenta gratis.</p>`
+      :`<label for="wz-players">${sz>1?'Jugadores (uno por línea; los equipos se forman al azar)':'Participantes (uno por línea)'}</label>
+      <textarea id="wz-players" rows="8" placeholder="Baruc&#10;Javi&#10;Willy&#10;Nico" data-input="wizSet('players',this.value)">${esc(W.players)}</textarea>
+      <p class="wz-count" id="wz-count">${wzCountText()}</p>`}`;
+  }else if(s==3){
+    const rec=wzRec(),F=W.format||rec;
+    body=`<h2 id="wz-t">¿Cómo se juega el torneo?</h2><p class="wz-sub">${W.join?'Te recomendamos grupos y eliminatoria: funciona bien sea cual sea el número de inscritos.':`Con ${wzTeams()} ${+W.size>1?'equipos':'participantes'}, te recomendamos el marcado.`}</p>
+    <div class="wz-fmts">${['liguilla','grupos','eliminacion','doble','suizo'].map(k=>{const [t,d,m]=wzFmtInfo(k);return `<button class="wz-opt wz-fmt${F==k?' on':''}" data-click="wizSet('format','${k}')">${fmtIcon(k)}<div><b>${esc(t)}${k==rec?' <i class="wz-rec">Recomendado</i>':''}</b><span>${esc(d)}</span>${m?`<small>${esc(m)}</small>`:''}</div></button>`}).join('')}</div>`;
+    if(!W.format)W.format=rec;
+  }else if(s==4){
+    const o=(k,t,d)=>`<button class="wz-opt${W.when==k?' on':''}" data-click="wizSet('when','${k}')"><b>${t}</b><span>${d}</span></button>`;
+    body=`<h2 id="wz-t">¿Cuándo se juega?</h2><p class="wz-sub">Con esto la app ordena los partidos sola.</p>
+    <div class="wz-list">${o('turnos','Hoy, uno detrás de otro','Por turnos, sin horas. Ideal con una sola consola o pista.')}${o('hoy','Hoy, con horario','Cada partido con su hora, en una o varias pistas a la vez.')}${o('dias','Otro día','Elige el día y la hora de inicio.')}${o('nada','Sin horario','Los partidos salen en orden y tú decides cuándo se juegan.')}</div>
+    ${W.when=='hoy'||W.when=='dias'?`<div class="row" style="margin-top:10px">${W.when=='dias'?`<div><label for="wz-date">Día</label><input id="wz-date" type="date" value="${esc(W.date)}" data-change="wizSet('date',this.value)"></div>`:''}
+      <div><label for="wz-time">Hora de inicio</label><input id="wz-time" type="time" value="${esc(W.time)}" data-change="wizSet('time',this.value)"></div>
+      <div><label for="wz-courts">Pistas o consolas a la vez</label><select id="wz-courts" data-change="wizSet('courts',this.value)">${[1,2,3,4,5,6,8,10,12].map(c=>`<option ${+W.courts==c?'selected':''}>${c}</option>`).join('')}</select></div></div>`:''}`;
+  }else{
+    const [ft]=wzFmtInfo(W.format||wzRec()),wn={turnos:'Hoy, por turnos',hoy:`Hoy desde las ${W.time}`,dias:`${fmtDate(W.date)} a las ${W.time}`,nada:'Sin horario'}[W.when];
+    const r=(i,k,v)=>`<div class="wz-sum"><span>${k}</span><b>${esc(v)}</b><a href="#" data-click="wizGo(${i});return false">Cambiar</a></div>`;
+    body=`<h2 id="wz-t">¡Listo! Repasa tu torneo</h2>
+    ${r(0,'Juego',W.gameName)}${r(1,'Nombre',W.name)}${r(2,'Participantes',W.join?'Se apuntan con un enlace':wzCountText())}${r(3,'Formato',ft)}${r(4,'Cuándo',wn)}
+    <div class="wz-final">${W.join?`<button data-click="wizFinish('link')">Publicar y abrir inscripciones</button>`:`<button data-click="wizFinish('draw')">Hacer el sorteo</button>`}
+    <button class="sec" data-click="wizFinish('config')">Ver todas las opciones antes</button></div>
+    <p class="wz-tip">Después podrás cambiar todo: reglas, horario, premios, patrocinadores…</p>`;
+    next='';
+  }
+  el.innerHTML=`<div class="wz-box"><div class="wz-top">${s?`<button class="wz-x" data-click="wizBack()" aria-label="Atrás"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`:''}
+    <div class="wz-steps" aria-label="Paso ${s+1} de ${n}">${WZ_STEPS.map((t,i)=>`<i class="${i<s?'ok':i==s?'on':''}" title="${t}"></i>`).join('')}</div><span class="wz-n">${s+1} / ${n}</span>
+    <button class="wz-x" data-click="wizClose()" aria-label="Cerrar el asistente"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button></div>
+    <div class="wz-body">${body}<div class="err" id="wz-err" role="alert"></div></div>
+    ${next?`<div class="wz-nav"><button class="sec" data-click="wizBack()">Atrás</button><button data-click="wizNext()">${next}</button></div>`:''}</div>`;
+  const f=el.querySelector('#wz-name,#wz-players');if(f&&!f.value)setTimeout(()=>{try{f.focus()}catch(e){}},50);
+}
+function wizFilter(v){W.q=String(v||'');const q=norm(W.q),box=$('wz-games');if(!box)return;
+  box.querySelectorAll('.wz-g').forEach((b,i)=>{const g=G.find(x=>b.getAttribute('data-click').includes("'"+x.k+"'"));b.style.display=!q||(g&&norm(g.n+' '+g.al.join(' ')+' '+g.cat).includes(q))?'':'none'})}
+function wizFinish(how){
+  if(!W)return;const w=W,g=w.game?G.find(x=>x.k==w.game):null,p=S.premium;
+  S=def();S.premium=p;
+  if(g){S.game=g.n;applyPreset(g)}else{S.game=w.gameName}
+  S.name=String(w.name).trim().slice(0,80)||S.name;S.size=+w.size||1;
+  setFmtQuiet(w.format||wzRec());
+  if(!w.join)S.players=String(w.players).split(/[\n,]/).map(x=>x.trim()).filter(Boolean).join('\n');
+  if(w.when=='turnos')S.cal=Object.assign(calDef(),{auto:true,mode:'hoy',hora:false});
+  else if(w.when=='hoy')S.cal=Object.assign(calDef(),{auto:true,mode:'hoy',hora:true,date:fmtLocal(new Date()).slice(0,10),time:w.time||'18:00',courts:+w.courts||1});
+  else if(w.when=='dias')S.cal=Object.assign(calDef(),{auto:true,mode:'dias',hora:true,date:w.date,time:w.time||'18:00',courts:+w.courts||1});
+  if(w.format=='grupos'&&!w.join){const t=wzTeams();S.groups=t>=24?4:t>=12?3:2}
+  if(w.join)S.reg=Object.assign(rg(),{open:true,team:S.size>1,auto:true});
+  if(w.when=='dias')S.info=Object.assign(inf(),{start:w.date});
+  if(!curOwn||(user&&S.premium)){curId=null;curRev=null;curBase=null;curOwn=true}
+  wizClose();HOME=false;homeTouched=true;tutPending=false;S.step=0;save();render();scrollTo(0,0);
+  if(how=='draw')setTimeout(()=>drawGo(),250);
+  else if(how=='link')setTimeout(()=>pubOpen(),250);
+}
+function setFmtQuiet(k){if(k=='fases')return;if(!FORMATS[k])return;S.multi=null;S.format=k}
+/* ===== Guía «Siguiente paso» para el organizador ===== */
+function guideSteps(){
+  const hasP=names().length>=2||(S.teams||[]).length>0,drawn=(S.teams||[]).length>0,pub=!!(S.pub&&S.pub.code),done=tournamentDone();
+  const L=[{k:'jug',t:'Participantes',done:hasP},{k:'sorteo',t:'Sorteo',done:drawn}];
+  if(CFG.url)L.push({k:'pub',t:'Enlace',done:pub});
+  L.push({k:'res',t:'Resultados',done:done});
+  return L;
+}
+function guideCard(){
+  if(RO||DIR||HOME||S.guideOff)return '';
+  const L=guideSteps(),nx=L.find(x=>!x.done);
+  const T={jug:['Apunta a los participantes','Escribe los nombres, uno por línea, o abre las inscripciones para que se apunten con un enlace.','Escribir participantes'],
+    sorteo:['Haz el sorteo','La app reparte a todos en grupos o cruces y crea los partidos.','Hacer el sorteo'],
+    pub:['Publica el enlace del torneo','Mándalo por WhatsApp: todos verán la clasificación y los resultados en directo, sin descargar nada.','Publicar y compartir'],
+    res:['Apunta los resultados','Escribe el marcador de cada partido al terminar. La clasificación y los cruces se actualizan solos.','Ir a los partidos']};
+  const steps=`<ol class="gd-steps">${L.map(x=>`<li class="${x.done?'ok':x===nx?'on':''}"><i aria-hidden="true">${x.done?'<svg viewBox="0 0 24 24" width="12" height="12"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>':''}</i><span>${x.t}</span></li>`).join('')}</ol>`;
+  if(!nx)return `<div class="card guide done" id="tt-guide">${steps}<div class="gd-main"><div><b>¡Torneo terminado!</b><p class="small">Comparte el resultado o prepara el de la semana que viene.</p></div><div class="row"><button data-click="shareImg()">Imagen del campeón</button><button class="sec" data-click="dupT()">Duplicar torneo</button></div></div><a href="#" class="gd-off" data-click="guideOff();return false">Ocultar guía</a></div>`;
+  const [t,d,b]=T[nx.k];
+  return `<div class="card guide" id="tt-guide">${steps}<div class="gd-main"><div><span class="gd-k">Siguiente paso</span><b>${t}</b><p class="small">${d}</p></div><button data-click="guideGo('${nx.k}')">${b}</button></div><a href="#" class="gd-off" data-click="guideOff();return false">Ocultar guía</a></div>`;
+}
+function guideOff(){S.guideOff=true;save();render()}
+function guideGo(k){
+  if(k=='jug'){S.step=0;render();setTimeout(()=>{const t=document.querySelector('#tt-part textarea');if(t){t.scrollIntoView({block:'center',behavior:'smooth'});try{t.focus()}catch(e){}}},80);return}
+  if(k=='sorteo'){if(S.step!==0){S.step=0;render()}const n=names().length,sz=+S.size||1;if(n<2*sz||n%sz)return guideGo('jug');drawGo();return}
+  if(k=='pub')return pubOpen();
+  if(k=='res'){const st=(S.matches||[]).length&&!(S.matches||[]).every(played)?2:(S.ko||S.de||S.liga)?3:2;S.step=st;render();setTimeout(()=>{const i=document.querySelector('.view input[type=number]:placeholder-shown, .view input[type=number]');const e=[...document.querySelectorAll('.view input[type=number]')].find(x=>x.value==='');if(e){e.scrollIntoView({block:'center',behavior:'smooth'})}},80)}
+}
+
 /* ===== Modo TV: pantalla grande para la tele o el proyector ===== */
 const TVQ=(()=>{try{return new URLSearchParams(location.search).get('tv')==='1'}catch(e){return false}})();
 let TV=false,tvPage=0,tvRot=null,tvClk=null,tvQR='';
@@ -3158,7 +3318,7 @@ function confetti(){
 }
 
 /* ===== Versiones, novedades y tutorial ===== */
-const APP_VERSION='1.42.2';
+const APP_VERSION='1.43.0';
 const vcmp=(a,b)=>{const x=String(a).split('.').map(Number),y=String(b).split('.').map(Number);for(let i=0;i<3;i++){const d=(x[i]||0)-(y[i]||0);if(d)return d}return 0};
 const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
 const lsSet=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};

@@ -1,6 +1,16 @@
 {
-  "version": "1.42.2",
+  "version": "1.43.0",
   "historial": [
+    {
+      "version": "1.43.0",
+      "fecha": "10/12/2026",
+      "cambios": [
+        "Portada nueva y más clara: crear un torneo, seguir uno con su enlace o código, o abrir los tuyos.",
+        "Crear un torneo ahora va paso a paso: juego, nombre, participantes, formato y cuándo se juega.",
+        "Puedes elegir que los jugadores se apunten solos con un enlace, sin escribir tú los nombres.",
+        "Nueva guía «Siguiente paso» que te dice qué toca hacer en cada momento, con botón directo."
+      ]
+    },
     {
       "version": "1.42.2",
       "fecha": "10/12/2026",

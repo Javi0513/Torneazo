@@ -464,7 +464,9 @@ button:active{transform:scale(.97)}button.sec:hover{background:#2c352a}
   .setup{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(320px,1fr);gap:20px;align-items:start}
   .scol{display:flex;flex-direction:column;gap:18px}.scol>.card{margin:0}
   .duo{display:grid;grid-template-columns:1fr 1fr;gap:18px}.duo>.card{margin:0}
-  .sside{position:sticky;top:16px}
+  .duo .row>button,.duo .row>a{flex:1 1 150px;min-width:0;white-space:normal}
+  .sside{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#2f372d transparent;padding-right:2px}
+  body:has(#ad) .sside{max-height:calc(100vh - 120px)}
   .shero{padding:22px 24px;gap:24px}.shero-art{width:120px}.shero h2{font-size:34px}
   #tt-part textarea{min-height:220px}
 }
